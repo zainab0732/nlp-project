@@ -1,75 +1,74 @@
+// src/Chatbot.js
 import { useState } from "react";
-import axios from "axios"; //Imports Axios, a library for making HTTP requests (used to call your Django backend API).
+import axios from "axios";
 import './Chatbot.css';
 
 function Chatbot() {
     const [messages, setMessages] = useState([]);
-    const [input, setInput] = useState("");
+       const [input, setInput] = useState("");
     const [listening, setListening] = useState(false);
+    const [isTyping, setIsTyping] = useState(false);
 
-    // Text-to-speech function
-    //using built-in browser APIs for both speech-to-text and text-to-speech
     const speak = (text) => {
-        if (!window.speechSynthesis) return; //If the browser doesn’t support text-to-speech, don’t try to speak — just exit the function safely.
-        const utterance = new SpeechSynthesisUtterance(text); //creates a voice object
+        if (!window.speechSynthesis) return;
+        const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "en-US";
-        utterance.pitch = 1;
+        utterance.pitch = 1.2;
         utterance.rate = 1.4;
         utterance.volume = 1;
-        window.speechSynthesis.speak(utterance); //plays the audio
+        window.speechSynthesis.speak(utterance);
     };
 
-    // Function to send message to backend
     const sendMessage = async (text, shouldSpeak = false) => {
-        if (!text) return;
+        if (!text.trim()) return;
+
+        const userMessage = { sender: "user", text: text };
+        setMessages((prev) => [...prev, userMessage]);
+        setInput("");
+        setIsTyping(true);
 
         try {
             const res = await axios.post("http://127.0.0.1:8000/api/ask/", {
                 question: text
-                //body of json request
             });
-            const botReply = res.data.answer;
-
-            setMessages((prev) => [
-                ...prev,
-                { sender: "user", text: text },
-                { sender: "bot", text: botReply }
-            ]);
-            //Updates messages state to include all prev + new user message and bot reply.
-
-            setInput("");
-
-            if (shouldSpeak) speak(botReply); // only speak if flag is true (voice input)
+            
+            setTimeout(() => {
+                const botReply = res.data.answer;
+                setMessages((prev) => [...prev, { sender: "bot", text: botReply }]);
+                setIsTyping(false);
+                if (shouldSpeak) speak(botReply);
+            }, 500);
 
         } catch (error) {
-            console.error("Error sending message:", error);
-            setMessages((prev) => [
-                ...prev,
-                { sender: "user", text: text },
-                { sender: "bot", text: "Sorry, the server is not responding." }
-            ]);
+            console.error("Error:", error);
+            setTimeout(() => {
+                setMessages((prev) => [...prev, { 
+                    sender: "bot", 
+                    text: "Oops! Something went wrong. Please try again! 🥺" 
+                }]);
+                setIsTyping(false);
+            }, 500);
         }
     };
 
-    // Voice input handler
     const handleVoice = () => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-            alert("Your browser does not support speech recognition");
+            alert("Your browser doesn't support speech recognition 😢");
             return;
         }
 
-        const recognition = new SpeechRecognition(); //Creates a SpeechRecognition object.
-        recognition.continuous = false; //stops automatically after user stops speaking.
+        const recognition = new SpeechRecognition();
+        recognition.continuous = false;
         recognition.lang = "en-US";
 
         setListening(true);
         recognition.start();
 
-        recognition.onresult = (event) => { //when result is returned (some audio spoken)
+        recognition.onresult = (event) => {
             const transcript = event.results[0][0].transcript;
             setInput(transcript);
-            sendMessage(transcript, true); // voice input: speak automatically
+            sendMessage(transcript, true);
         };
 
         recognition.onend = () => setListening(false);
@@ -77,38 +76,88 @@ function Chatbot() {
     };
 
     return (
-        <div>
-            <div>
-                {messages.map((m, i) => (
-                    //Loops over all messages and displays them.
-                    <p key={i} style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                        <b>{m.sender}:</b> {m.text}
-                        {m.sender === "bot" && (
-                            <span
-                                style={{ cursor: "pointer", fontSize: "16px" }}
-                                onClick={() => speak(m.text)}
-                                title="Listen"
-                            >
-                                🔊
-                            </span> //speaker icon 
-                        )}
-                    </p>
-                ))}
+        <div className="chatbot-container">
+            <div className="chatbot-card">
+
+                {/* Galaxy Header */}
+                <div className="chatbot-header">
+                    <h1>
+                        <span className="emoji-sparkle">✨</span>
+                         <p className="subtitle">Your FAST-NUCES Guide </p>
+                        <span className="emoji-sparkle">✨</span>
+                    </h1>
+                </div>
+
+                {/* Messages */}
+                <div className="messages-container">
+                    {messages.length === 0 && (
+                        <div className="welcome-message">
+                            <div className="welcome-emoji"></div>
+                            <p className="welcome-text">Welcome🌟</p>
+                            <p className="welcome-subtext">Ask anything about FAST-NUCES</p>
+                        </div>
+                    )}
+
+                    {messages.map((m, i) => (
+                        <div key={i} className={`message ${m.sender}`}>
+                            <div className="message-bubble">
+                                {m.sender === "bot" && <div className="bot-emoji">🌠</div>}
+                                <span className="message-text">{m.text}</span>
+                                {m.sender === "bot" && (
+                                    <span
+                                        className="speaker-icon"
+                                        onClick={() => speak(m.text)}
+                                        title="Listen"
+                                    >
+                                        🔊
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+
+                    {isTyping && (
+                        <div className="message bot">
+                            <div className="message-bubble typing">
+                                <span className="bot-emoji">🌠</span>
+                                <div className="typing-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* Input */}
+                <div className="input-area">
+                    <input
+                        className="message-input"
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") sendMessage(input, false);
+                        }}
+                        placeholder="Type your message"
+                    />
+
+                    <button
+                        className="send-button"
+                        onClick={() => sendMessage(input, false)}
+                    >
+                        Send 
+                    </button>
+
+                    <button
+                        className={`voice-button ${listening ? 'listening' : ''}`}
+                        onClick={handleVoice}
+                    >
+                        {listening ? "🎙️" : "🎤"}
+                        {listening && <span className="recording-dot"></span>}
+                    </button>
+                </div>
             </div>
-
-            <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter") sendMessage(input, false); // typed messages: no auto speak
-                }}
-                placeholder="Ask about admissions..."
-            />
-
-            <button onClick={() => sendMessage(input, false)}>Send</button>
-            <button onClick={handleVoice}>🎤 Talk
-                {listening && <span className="listening-indicator"></span>}
-            </button>
         </div>
     );
 }

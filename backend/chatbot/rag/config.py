@@ -1,22 +1,26 @@
-''' A config file (short for configuration file) is a file used to store settings or constants that your program 
-needs — things that don't usually change during execution.
-So instead of hardcoding these values in multiple places, you keep them in one file — 
-making your code cleaner, reusable, and easier to update. '''
-
+# backend/chatbot/rag/config.py
 import os
-#provides functions to interact with the operating system.
-#Used here for working with file paths 
 
-# Get the absolute path to the project root (the main FastBot folder)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname((os.path.dirname(os.path.abspath(__file__))))))
-# os.path.abspath(__file__) gives full path of file
-# 4 times step to root folder 
+# Base directory
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-DATA_PATH = os.path.join(BASE_DIR, "docs", "QA.pdf")  #joins path via \ like docs\QA.pdf
-           
-VECTOR_DB_PATH = os.path.join(BASE_DIR, "backend", "chatbot", "rag", "chroma_db")
+# Data folder containing all PDFs
+DATA_PATH = os.path.join(BASE_DIR, "..", "docs")
 
+# Vector database path
+VECTOR_DB_PATH = os.path.join(BASE_DIR, "chroma_db")
+
+# Embedding model
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-#constants(caps+_) string storing name of our model
 
+# QA model (not used anymore with Gemini)
 QA_MODEL = "deepset/roberta-base-squad2"
+
+# Print for debugging
+if __name__ == "__main__":
+    print("Configuration:")
+    print(f"  DATA_PATH: {DATA_PATH}")
+    print(f"  VECTOR_DB_PATH: {VECTOR_DB_PATH}")
+    print(f"  Exists: {os.path.exists(DATA_PATH)}")
+    if os.path.exists(DATA_PATH):
+        print(f"  Files: {os.listdir(DATA_PATH)}")

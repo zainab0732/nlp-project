@@ -19,6 +19,5 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('chatbot.urls')),   # 👈 This line connects chatbot/urls.py
+    path('api/', include('chatbot.urls')),   # 👈 Changed from '' to 'api/'
 ]
-

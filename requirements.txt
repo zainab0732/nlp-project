@@ -1,0 +1,9 @@
+requests
+beautifulsoup4
+transformers
+sentence-transformers
+langchain
+langchain-community
+chromadb
+numpy
+faiss-cpu

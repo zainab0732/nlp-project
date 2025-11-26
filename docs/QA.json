@@ -14,5 +14,486 @@
     {
         "question": "What is the BSAF admission requirement?",
         "answer": "You need at least 50% marks in FA."
+    },
+    {
+        "question": "What is the FAST School of Management's educational philosophy?",
+        "answer": "The school emphasizes both 'taleem' (education) and 'tarbiyat' (upbringing) to nurture graduates who demonstrate professionalism infused with ethical values."
+    },
+    {
+        "question": "What are the admission test options for undergraduate programs?",
+        "answer": "Applicants must select one of the following: SAT, NTS NAT (specifically NAT-IE, NAT-ICS, NAT-ICOM, NAT-IGS), or the FAST-NUCES Admission Test."
+    },
+    {
+        "question": "How is the merit calculated for undergraduate admissions?",
+        "answer": "The selection criteria weightage is 50% for Admission Test Marks, 40% for HSSC/Equivalent Marks, and 10% for SSC/Equivalent Marks."
+    },
+    {
+        "question": "What are the core subjects in the BBA curriculum?",
+        "answer": "Core subjects include Fundamentals of Accounting, Marketing Management, Business Finance, Organizational Behaviour, and Business Strategy."
+    },
+    {
+        "question": "What career opportunities are available for BS Accounting and Finance graduates?",
+        "answer": "Graduates can work in audit, taxation, budget analysis, financial accounting, management accounting, financial analytics, corporate finance, investment banking, and consultancy."
+    },
+    {
+        "question": "What is the focus of the BS Business Analytics program?",
+        "answer": "The program empowers students with cutting-edge analytical skills to drive data-informed decision-making, emphasizing ethical responsibility and technology integration."
+    },
+    {
+        "question": "What are the degree requirements for BS Fintech?",
+        "answer": "Students must pass courses totaling at least 138 credit hours, including all core courses, and obtain a CGPA of at least 2.00."
+    },
+    {
+        "question": "What eligibility requirements must MBA applicants meet?",
+        "answer": "Applicants need a degree earned from a recognized university after 16 years of education with at least 60% marks or a CGPA of 2.00."
+    },
+    {
+        "question": "Does the MBA program offer exemptions for business graduates?",
+        "answer": "Yes, graduates with business degrees may qualify for block exemptions if they have studied specific courses, allowing for a reduced credit hour requirement (minimum 30 CH)."
+    },
+    {
+        "question": "What are the tracks available in the MS Business Analytics program?",
+        "answer": "The program offers two tracks: a Business Background Track for those with prior business education, and a Non-Business Background Track which includes foundational business courses."
+    },
+    {
+        "question": "What are the minimum attendance thresholds for Undergraduate and Graduate programs?",
+        "answer": "Undergraduate programs require a minimum of 80% attendance, while Graduate and Post-Graduate programs require a minimum of 75% attendance."
+    },
+    {
+        "question": "What is the consequence of failing to meet the attendance requirements?",
+        "answer": "Failure to meet attendance requirements renders a student ineligible to appear in the final examination of the concerned course, resulting in an automatic F grade."
+    },
+    {
+        "question": "What GPA range qualifies a student for the Dean's List of Honors?",
+        "answer": "The Dean's List of Honors is awarded to students with a Semester GPA (SGPA) of 3.50 to 3.99 who have completed a regular course load."
+    },
+    {
+        "question": "At what CGPA threshold is an academic warning issued for BS and BBA students?",
+        "answer": "An academic warning is issued for BS and BBA students if their CGPA falls below 2.00."
+    },
+    {
+        "question": "What happens if a student's Warning Count reaches three?",
+        "answer": "If the Warning Count reaches three, the student's admission to the University is closed."
+    },
+    {
+        "question": "What are the prerequisites for registering for the Final Year Project (FYP-I)?",
+        "answer": "Registration for FYP-I requires passing all courses from the first six semesters, and students on academic warning are not allowed to register."
+    },
+    {
+        "question": "Are new students allowed to drop or withdraw from courses in their first semester?",
+        "answer": "No, new students are not allowed to drop or withdraw from courses in their first semester."
+    },
+    {
+        "question": "What are the grounds for requesting a campus transfer?",
+        "answer": "Campus transfers are strictly limited to hardship cases, specifically the death of a parent, posting of a parent to the city, or the marriage of a female student."
+    },
+    {
+        "question": "What is the maximum degree duration allowed for BS and BBA programs?",
+        "answer": "According to HEC guidelines, the maximum period allowed to complete BS or BBA degree requirements is 6 years."
+    },
+    {
+        "question": "What is the policy for retaking missed quizzes or assignments?",
+        "answer": "No retakes are allowed for missed quizzes or assignments, and they are awarded zero marks."
+    },
+
+    {
+        "question": "What is the University's philosophy regarding student attributes?",
+        "answer": "The University aims to inculcate intellectual diversity, self-motivation, critical thinking, and a high sense of professionalism."
+    },
+    {
+        "question": "How should disputes or misunderstandings with peers be resolved?",
+        "answer": "Disputes should be resolved through discussion within the framework of decency and decorum."
+    },
+    {
+        "question": "What is the policy regarding behavior during sports and extracurricular activities?",
+        "answer": "Students must strictly follow the code of conduct both on and off the field, maintaining exemplary behavior especially when representing the University."
+    },
+    {
+        "question": "What are the rules regarding gender mixing on campus?",
+        "answer": "Gender mixing is permissible only within the accepted social and cultural norms of society; faculty tolerance does not imply approval for undue intimacy."
+    },
+    {
+        "question": "What is the penalty for smoking on campus premises?",
+        "answer": "The entire campus is a non-smoking area, and anyone found smoking must pay a fine."
+    },
+    {
+        "question": "Where is mobile phone usage strictly prohibited?",
+        "answer": "Mobile phones are strictly prohibited in examination halls."
+    },
+    {
+        "question": "What activities are prohibited under the IT usage policy?",
+        "answer": "Prohibited activities include sending offensive emails, possessing non-academic materials on assigned folders, hiding identity, and misusing resources for non-academic activities."
+    },
+    {
+        "question": "What authority does the Disciplinary Committee have?",
+        "answer": "The Committee is authorized to reprimand or address indiscipline as it deems appropriate."
+    },
+    {
+        "question": "What specific clothing items are not allowed for students?",
+        "answer": "Wearing shorts or sleeveless shirts is not allowed."
+    },
+    {
+        "question": "What are the dress code guidelines specific to female students regarding accessories?",
+        "answer": "Female students should avoid wearing excessive makeup and jewelry."
+    },
+    {
+        "question": "When is the application submission deadline for Undergraduate Programs in 2025?",
+        "answer": "The application submission period ends on July 4 (Fri), 2025."
+    },
+    {
+        "question": "On what dates are the admission tests for Undergraduate Programs scheduled?",
+        "answer": "The admission tests are scheduled from July 7 (Mon) to July 18 (Fri), 2025."
+    },
+    {
+        "question": "When will the merit list for selected candidates be announced?",
+        "answer": "The merit list will be announced on July 23 (Wed), 2025."
+    },
+    {
+        "question": "When do classes commence for the Fall 2025 semester?",
+        "answer": "Classes commence on August 18 (Mon), 2025."
+    },
+    {
+        "question": "When are the interviews for Graduate Programs scheduled?",
+        "answer": "Interviews for Graduate Programs are scheduled for July 25 (Fri), 2025."
+    },
+    {
+        "question": "When is the registration week for the Fall 2025 semester?",
+        "answer": "Registration week is from August 11 (Mon) to August 15 (Fri), 2025."
+    },
+    {
+        "question": "What are the dates for the Final Examinations of the Fall 2025 semester?",
+        "answer": "Final Examinations are from December 15 (Mon), 2025 to January 2 (Fri), 2026."
+    },
+    {
+        "question": "When does the Spring 2026 semester begin?",
+        "answer": "The first day of classes for Spring 2026 is January 19 (Mon), 2026."
+    },
+    {
+        "question": "When are the Second Sessional Examinations for Spring 2026?",
+        "answer": "The Second Sessional Examinations are scheduled from April 4 (Sat) to April 7 (Tue), 2026."
+    },
+    {
+        "question": "When will the results for the Spring 2026 semester be announced?",
+        "answer": "The results will be announced on June 8 (Mon), 2026."
+    },
+    {
+        "question": "Does the university have any age limit or reserved seats for admission?",
+        "answer": "No, there is no age limit for applicants, and there are no quotas, reserved seats, or donation-based admissions."
+    },
+    {
+        "question": "Which external tests are accepted for Undergraduate (BS/BBA) admission?",
+        "answer": "The university accepts NTS-NAT (valid for 6 months) and SAT (for Bachelor programs)."
+    },
+    {
+        "question": "What document must Foreign Nationals submit for admission?",
+        "answer": "Foreign Nationals must submit a No Objection Certificate (NOC) from the Ministry of Federal Education & Professional Training (Pakistan)."
+    },
+    {
+        "question": "What happens if a student admitted provisionally fails to achieve the required marks?",
+        "answer": "If the required marks are not achieved, the admission is cancelled, and the tuition fee is refunded as per HEC rules."
+    },
+    {
+        "question": "What is the base application processing fee?",
+        "answer": "The base application processing fee is Rs. 3,000."
+    },
+    {
+        "question": "What are the rules for navigation within the computer-based FAST Admission Test?",
+        "answer": "Applicants may move forward or backward within a section and change answers, but only within the same section."
+    },
+    {
+        "question": "What topics are covered in the admission test for BS Engineering?",
+        "answer": "The test sections typically include English, Analytical Skills & IQ, Basic Math, and Advanced Math."
+    },
+    {
+        "question": "What is the merit weightage for BS Engineering programs?",
+        "answer": "The merit is calculated as: 33% Admission Test, 50% FSC/HSSC, and 17% Matric/SSC."
+    },
+    {
+        "question": "How are selected candidates notified of their admission?",
+        "answer": "Selected candidates are notified by SMS and Email, and can check their status online using their ARN."
+    },
+    {
+        "question": "Under what conditions can an admission be cancelled?",
+        "answer": "Admission can be cancelled if incorrect information is found, documents are forged, or the student is involved in undesirable or illegal activity."
+    },
+    {
+        "question": "What is the admission fee amount for new students?",
+        "answer": "The admission fee is Rs. 30,000, payable once at the time of admission."
+    },
+    {
+        "question": "Is the security deposit refundable?",
+        "answer": "Yes, a refundable security deposit of Rs. 20,000 is payable at the time of admission and is refunded upon degree completion or closing of admission."
+    },
+    {
+        "question": "What is the tuition fee per credit hour for the 2025-26 academic year?",
+        "answer": "For the academic year 2025-26, the tuition fee is Rs. 11,000 per credit hour for all campuses and programs."
+    },
+    {
+        "question": "How much do students contribute to the Students Activities Fund?",
+        "answer": "All registered students contribute Rs. 2,500 per semester towards the Students Activities Fund."
+    },
+    {
+        "question": "What is the fee for transferring campuses?",
+        "answer": "The Campus Transfer Fee is Rs. 5,000."
+    },
+    {
+        "question": "How much is the fine for late registration or course withdrawal after the second week?",
+        "answer": "The fee for Late Registration, Freeze Fee, or Course Withdrawal (after the second week) is Rs. 5,000."
+    },
+    {
+        "question": "Is the Admission Fee refundable if I choose not to attend?",
+        "answer": "No, the Admission Fee is non-refundable."
+    },
+    {
+        "question": "What is the tuition fee refund policy if I apply within the first 10 days of classes?",
+        "answer": "If you apply up to the 10th day of commencement of classes, you are eligible for a 100% fee refund."
+    },
+    {
+        "question": "Is there any refund available if I withdraw after the 30th day of classes?",
+        "answer": "No, there is no refund available from the 31st day onwards."
+    },
+    {
+        "question": "How is the late payment fine calculated?",
+        "answer": "A late payment fine is charged at the rate of Re 1 per day for every thousand rupees of the outstanding fee."
+    },
+    {
+        "question": "Who is eligible for the Merit Scholarship for Bachelor Students?",
+        "answer": "Merit scholarships are awarded to the Top Three position holders of each Examination Board in the year of admission."
+    },
+    {
+        "question": "What are the eligibility criteria for semester-based merit awards?",
+        "answer": "Students must have undertaken the prescribed course load and achieved an SGPA of 3.00 or higher to be eligible."
+    },
+    {
+        "question": "Does FAST-NU offer financial loans for students?",
+        "answer": "Yes, FAST-NU arranges interest-free study loans for bright indigent students who find fees unaffordable."
+    },
+    {
+        "question": "What is the maximum duration for internal sponsorships for Bachelor's students?",
+        "answer": "Internal sponsorships for Bachelor's students are limited to 8 semesters."
+    },
+    {
+        "question": "What is the quota distribution for the Sindh Government Endowment Board Scholarships?",
+        "answer": "The scholarship quota is 60% for the rural sector and 40% for the urban sector."
+    },
+    {
+        "question": "What is the Balochistan Endowment Scholarship (BEEF)?",
+        "answer": "It is a fund that aims to support the education of talented students from Balochistan, including those from less privileged backgrounds."
+    },
+    {
+        "question": "What does the HEC scholarship for MS and PhD students cover?",
+        "answer": "The scholarship covers the tuition fee, a monthly stipend, and a book allowance."
+    },
+    {
+        "question": "What is OSAF and how does it help students?",
+        "answer": "OSAF stands for the Old Students Association of FAST, and it arranges financial assistance for students who cannot afford to pay their fee."
+    },
+    {
+        "question": "Can internal sponsorships be used for repeat courses?",
+        "answer": "No, internal sponsorships are not available for repeat or withdrawn courses; a course is covered only once."
+    },
+    {
+        "question": "What is the Punjab Honhaar Scholarship Program?",
+        "answer": "It is an initiative of the Punjab Higher Education Commission to provide financial assistance to deserving and meritorious students in Punjab."
+    },
+    {
+        "question": "What PhD degrees are offered at FAST-NUCES?",
+        "answer": "PhD degrees are offered in Computer Science, Software Engineering, Civil Engineering, Electrical Engineering, Management Sciences, Mathematics, and English (Linguistics)."
+    },
+    {
+        "question": "Which admission tests are accepted for the PhD program?",
+        "answer": "Applicants must take either the FAST-NUCES Admission Test or the NTS-GAT Subject Test specific to their discipline."
+    },
+    {
+        "question": "What is the minimum education requirement for PhD admission?",
+        "answer": "Applicants must have a relevant degree earned from a recognized university after 18 years of education."
+    },
+    {
+        "question": "What is the minimum CGPA required for PhD eligibility?",
+        "answer": "A minimum CGPA of at least 3.00 on a scale of 4.00 (or 60% marks) in the MS/MPhil degree is required."
+    },
+    {
+        "question": "How is the merit calculated for PhD selection?",
+        "answer": "The selection weightage is 60% for Admission Test Marks and 40% for the Interview."
+    },
+    {
+        "question": "How many courses must a PhD student complete?",
+        "answer": "PhD coursework comprises 6 courses totaling 18 credit hours."
+    },
+    {
+        "question": "When does a PhD student become eligible for the Comprehensive Examination?",
+        "answer": "A student becomes eligible after passing PhD coursework with a minimum CGPA of 3.0."
+    },
+    {
+        "question": "What is the publication requirement for submitting a PhD thesis?",
+        "answer": "Publication of at least one research paper in an HEC approved category journal is required before thesis submission."
+    },
+    {
+        "question": "When is the plagiarism test conducted for the PhD thesis?",
+        "answer": "A plagiarism test is conducted on the thesis before its submission to foreign experts."
+    },
+    {
+        "question": "How many foreign experts evaluate the PhD thesis?",
+        "answer": "The PhD thesis is evaluated by at least two foreign experts."
+    },
+    {
+        "question": "Does the Chiniot-Faisalabad campus provide transport for day scholars?",
+        "answer": "Yes, buses operate between the campus and designated points in Faisalabad, Chiniot, and Chenab Nagar, and a shuttle service operates in the afternoon."
+    },
+    {
+        "question": "What areas does the Islamabad campus transport service cover?",
+        "answer": "The Islamabad campus provides pick and drop services to students from designated routes in Islamabad, Rawalpindi, and Wah."
+    },
+    {
+        "question": "Is the transport facility at the Karachi campus subsidized?",
+        "answer": "Yes, the transport facility at the Karachi campus is available on a subsidized self-finance basis."
+    },
+    {
+        "question": "Does the Lahore campus provide transport to all students?",
+        "answer": "The Lahore campus provides a limited transport facility to pick and drop students from selected points in the city."
+    },
+    {
+        "question": "How many main routes does the Peshawar campus transport service run?",
+        "answer": "Routes run along two main paths from Peshawar city to the campus."
+    },
+    {
+        "question": "What weekend transport service is available for Peshawar hostelites?",
+        "answer": "On-campus hostelites can avail pick and drop services to and from Daewoo or Bus terminals at designated times on Fridays and Mondays."
+    },
+    {
+        "question": "What is the capacity of the hostels at the Chiniot-Faisalabad campus?",
+        "answer": "The hostels at the Chiniot-Faisalabad campus accommodate more than 800 students and faculty."
+    },
+    {
+        "question": "What facilities are available in the Chiniot-Faisalabad hostels?",
+        "answer": "Facilities include a mess, study room, food storage, internet, iron facility, table tennis, billiard board, medical centre, and a gymnasium."
+    },
+    {
+        "question": "What furniture is provided to each student in the Peshawar campus hostel?",
+        "answer": "Each tenant is provided with their own bed, bedside table, lockable cupboard, and study table."
+    },
+    {
+        "question": "Are there hostel options outside the Peshawar campus?",
+        "answer": "Yes, external campus-managed hostels are available within walking distance."
+    },
+    {
+        "question": "What admission test options are available for BS Computing programs?",
+        "answer": "Applicants must select one of the following: FAST-NUCES Admission Test, SAT, or NTS NAT-IE/NAT-ICS."
+    },
+    {
+        "question": "What are the minimum marks required in SSC and HSSC for BS admission?",
+        "answer": "Applicants need a minimum of 60% marks in SSC (Matric) and 50% marks in HSSC (FSC) or equivalent."
+    },
+    {
+        "question": "What is the mission of the BS Artificial Intelligence program?",
+        "answer": "The mission is to provide theoretical knowledge and practical skills for a professional career in AI, covering core computing concepts with a specialization in AI and ethical applications."
+    },
+    {
+        "question": "What career opportunities are available for BS Cyber Security graduates?",
+        "answer": "Graduates can work as Cyber Security specialists, analysts, consultants, IT auditors, information assurance engineers, digital forensics analysts, or penetration testers."
+    },
+    {
+        "question": "What is the specific requirement for admission to MS Software Project Management?",
+        "answer": "Applicants require 2 years of experience related to Software Development Lifecycle (SDLC) activities."
+    },
+    {
+        "question": "What is the total credit hour requirement for BS degrees in computing?",
+        "answer": "The total requirement is 137 Credit Hours."
+    },
+    {
+        "question": "What is the mission of the MS Data Science program?",
+        "answer": "The mission is to equip students to transform data into actionable insights for complex business decisions using computational and statistical techniques."
+    },
+    {
+        "question": "What are the prerequisites for the MS Computer Science program?",
+        "answer": "Prerequisites include Computer Programming, Data Structures, Operating Systems, Database Systems, Design and Analysis of Algorithms, Computer Networks, Theory of Automata, and Software Engineering."
+    },
+    {
+        "question": "How are deficiency courses handled for MS students?",
+        "answer": "Students with deficiencies may be required to study up to four deficiency courses in the first two semesters, which are not charged a fee."
+    },
+    {
+        "question": "When can an MS student register for a thesis?",
+        "answer": "Thesis registration is allowed if the student has earned at least 15 credit hours, passed the Research Methodology course, and has a CGPA of at least 2.50."
+    },
+    {
+        "question": "What unique achievement does the Department of Sciences and Humanities at Lahore Campus have?",
+        "answer": "It produced the first-ever PhD in Mathematics and has produced 35 PhDs in total."
+    },
+    {
+        "question": "Who is eligible for the MS Applied Linguistics program?",
+        "answer": "Applicants with a Master's degree in ELT, TESL, English Literature, or a related discipline after 16 years of education are eligible."
+    },
+    {
+        "question": "What is the selection criteria weightage for MS Mathematics?",
+        "answer": "The weightage is 50% for Admission Test marks and 50% for past academic record."
+    },
+    {
+        "question": "What are the career opportunities for MS Applied Linguistics graduates?",
+        "answer": "Graduates can become qualified teaching resources, integrate ICT in English teaching, develop e-learning resources, and engage in advanced research."
+    },
+    {
+        "question": "What are the degree requirements for MS Applied Linguistics?",
+        "answer": "Students must pass courses totaling at least 30 credit hours including core courses and obtain a CGPA of at least 2.50."
+    },
+    {
+        "question": "What are the core courses in the MS Applied Linguistics study plan?",
+        "answer": "Core courses include Computer Assisted Language Learning, Fundamentals of Language and Linguistics, and Computational Linguistics."
+    },
+    {
+        "question": "What is the mission of the MS Mathematics program?",
+        "answer": "The mission is to provide an excellent major for teaching or research careers and to enable students to develop quantitative and abstract reasoning."
+    },
+    {
+        "question": "How is the MS Mathematics study plan structured in the first two semesters?",
+        "answer": "The first two semesters focus on Core Courses and Electives."
+    },
+    {
+        "question": "What are the requirements to register for MS Thesis-I in Applied Linguistics?",
+        "answer": "Registration requires earning at least 18 Credit Hours, passing the Research Methodology course, and having a CGPA of at least 2.50."
+    },
+    {
+        "question": "What alternative option to a thesis is available for MS Mathematics students?",
+        "answer": "Students can opt for a 3 credit hour Research Survey plus one taught course instead of a 6 credit hour MS Thesis."
+    },
+    {
+        "question": "Which accreditation do the engineering programs at FAST-NUCES hold?",
+        "answer": "The engineering programs are accredited by the Pakistan Engineering Council (PEC) and have achieved Level-II accreditation under the Washington Accord."
+    },
+    {
+        "question": "Is the Civil Engineering program offered at all campuses?",
+        "answer": "No, Civil Engineering is exclusively available at the Lahore campus."
+    },
+    {
+        "question": "What is the merit weightage for BS Engineering admission?",
+        "answer": "The weightage is 33% for Admission Test Marks, 50% for HSSC/Equivalent Marks, and 17% for SSC/Equivalent Marks."
+    },
+    {
+        "question": "What is the mission of the BS Computer Engineering program?",
+        "answer": "The mission is to prepare competent graduates conscious of ethical responsibilities for careers in industry, academia, and research."
+    },
+    {
+        "question": "What are the core engineering courses in the BS Computer Engineering curriculum?",
+        "answer": "Courses include Circuit Analysis, Digital Logic Design, Signals and Systems, Microprocessor Interfacing, and Digital Signal Processing."
+    },
+    {
+        "question": "What industries can BS Civil Engineering graduates work in?",
+        "answer": "Graduates can work in the construction industry as well as business, management, and finance sectors to design and build sustainable infrastructures."
+    },
+    {
+        "question": "What specialization streams are available in BS Electrical Engineering?",
+        "answer": "Specialization streams include Computer Engineering, Electronics, and Electric Vehicles."
+    },
+    {
+        "question": "What are the eligibility criteria for MS Engineering programs?",
+        "answer": "Applicants need a Bachelor of Science in a relevant field (16 years of education) with minimum 60% marks or a CGPA of 2.00."
+    },
+    {
+        "question": "What are the specialization areas for MS Civil Engineering?",
+        "answer": "Areas include Structural Engineering, Hydraulics and Water Resources Engineering, Geotechnical Engineering, Transportation Engineering, and Construction Management."
+    },
+    {
+        "question": "What are the degree requirements for MS Electrical Engineering?",
+        "answer": "Students must pass courses totaling at least 30 credit hours and obtain a CGPA of at least 2.50."
     }
 ]

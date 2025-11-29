@@ -4,22 +4,6 @@
         "answer": "Hello! I'm FastBot, How can I help you today?"
     },
     {
-        "question": "What are the BSCS admission requirements?",
-        "answer": "You need at least 60% marks in FSC Pre-Engineering."
-    },
-    {
-        "question": "What is the BBA admission requirement?",
-        "answer": "You need at least 60% marks in FSC (any group)."
-    },
-    {
-        "question": "What is the BSAF admission requirement?",
-        "answer": "You need at least 50% marks in FA."
-    },
-    {
-        "question": "What is the FAST School of Management's educational philosophy?",
-        "answer": "The school emphasizes both 'taleem' (education) and 'tarbiyat' (upbringing) to nurture graduates who demonstrate professionalism infused with ethical values."
-    },
-    {
         "question": "What are the admission test options for undergraduate programs?",
         "answer": "Applicants must select one of the following: SAT, NTS NAT (specifically NAT-IE, NAT-ICS, NAT-ICOM, NAT-IGS), or the FAST-NUCES Admission Test."
     },
@@ -28,7 +12,7 @@
         "answer": "The selection criteria weightage is 50% for Admission Test Marks, 40% for HSSC/Equivalent Marks, and 10% for SSC/Equivalent Marks."
     },
     {
-        "question": "What are the core subjects in the BBA curriculum?",
+        "question": "What are the core subjects in BBA?",
         "answer": "Core subjects include Fundamentals of Accounting, Marketing Management, Business Finance, Organizational Behaviour, and Business Strategy."
     },
     {
@@ -36,7 +20,7 @@
         "answer": "Graduates can work in audit, taxation, budget analysis, financial accounting, management accounting, financial analytics, corporate finance, investment banking, and consultancy."
     },
     {
-        "question": "What is the focus of the BS Business Analytics program?",
+        "question": "What is the focus of the BS Business Analytics (BSBA) program?",
         "answer": "The program empowers students with cutting-edge analytical skills to drive data-informed decision-making, emphasizing ethical responsibility and technology integration."
     },
     {
@@ -95,7 +79,6 @@
         "question": "What is the policy for retaking missed quizzes or assignments?",
         "answer": "No retakes are allowed for missed quizzes or assignments, and they are awarded zero marks."
     },
-
     {
         "question": "What is the University's philosophy regarding student attributes?",
         "answer": "The University aims to inculcate intellectual diversity, self-motivation, critical thinking, and a high sense of professionalism."

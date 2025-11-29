@@ -2,10 +2,11 @@
 import { useState } from "react";
 import axios from "axios";
 import './Chatbot.css';
+import ReactMarkdown from "react-markdown";
 
 function Chatbot() {
     const [messages, setMessages] = useState([]);
-       const [input, setInput] = useState("");
+    const [input, setInput] = useState("");
     const [listening, setListening] = useState(false);
     const [isTyping, setIsTyping] = useState(false);
 
@@ -31,7 +32,7 @@ function Chatbot() {
             const res = await axios.post("http://127.0.0.1:8000/api/ask/", {
                 question: text
             });
-            
+
             setTimeout(() => {
                 const botReply = res.data.answer;
                 setMessages((prev) => [...prev, { sender: "bot", text: botReply }]);
@@ -42,9 +43,9 @@ function Chatbot() {
         } catch (error) {
             console.error("Error:", error);
             setTimeout(() => {
-                setMessages((prev) => [...prev, { 
-                    sender: "bot", 
-                    text: "Oops! Something went wrong. Please try again! 🥺" 
+                setMessages((prev) => [...prev, {
+                    sender: "bot",
+                    text: "Oops! Something went wrong. Please try again! 🥺"
                 }]);
                 setIsTyping(false);
             }, 500);
@@ -83,7 +84,7 @@ function Chatbot() {
                 <div className="chatbot-header">
                     <h1>
                         <span className="emoji-sparkle">✨</span>
-                         <p className="subtitle">Your FAST-NUCES Guide </p>
+                        <p className="subtitle">Your FAST-NUCES Guide </p>
                         <span className="emoji-sparkle">✨</span>
                     </h1>
                 </div>
@@ -102,7 +103,20 @@ function Chatbot() {
                         <div key={i} className={`message ${m.sender}`}>
                             <div className="message-bubble">
                                 {m.sender === "bot" && <div className="bot-emoji">🌠</div>}
-                                <span className="message-text">{m.text}</span>
+                                {m.sender === "bot" ? (
+                                    <ReactMarkdown
+                                        components={{
+                                            p: ({ node, ...props }) => <p {...props} className="message-text" />,
+                                            li: ({ node, ...props }) => <li {...props} className="message-text" />,
+                                            code: ({ node, ...props }) => <code {...props} className="message-text" />,
+                                        }}
+                                    >
+                                        {m.text}
+                                    </ReactMarkdown>
+
+                                ) : (
+                                    <span className="message-text">{m.text}</span>
+                                )}
                                 {m.sender === "bot" && (
                                     <span
                                         className="speaker-icon"
@@ -115,6 +129,7 @@ function Chatbot() {
                             </div>
                         </div>
                     ))}
+
 
                     {isTyping && (
                         <div className="message bot">
@@ -146,7 +161,7 @@ function Chatbot() {
                         className="send-button"
                         onClick={() => sendMessage(input, false)}
                     >
-                        Send 
+                        Send
                     </button>
 
                     <button

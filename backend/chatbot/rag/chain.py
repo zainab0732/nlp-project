@@ -1,7 +1,8 @@
-# backend/chatbot/rag/chain.py - DEBUG VERSION
+# backend/chatbot/rag/chain.py
 import os
 import json
 import numpy as np
+from .utils import split_text_into_chunks as _split_text_into_chunks
 
 # Check if google.generativeai is installed
 try:
@@ -16,7 +17,7 @@ from .data_loader import load_and_split_docs
 from .embeddings import get_embeddings_model
 from .retriever import create_or_load_db
 from .config import DATA_PATH, VECTOR_DB_PATH, EMBEDDING_MODEL
-from .website_loader import fetch_fast_content
+from .website_retriever import create_website_vector_db
 
 # Globals
 _vectordb = None
@@ -25,25 +26,28 @@ _embedding_model = None
 _questions = []
 _answers = []
 _question_embeddings = None
+_website_vectordb = None   # cached website vector DB
+
 
 def initialize_rag(force_reload=False):
-    global _vectordb, _gemini_model, _embedding_model, _questions, _answers, _question_embeddings
-    
-    print("\n" + "="*60)
+    global _vectordb, _gemini_model, _embedding_model, _questions, _answers, _question_embeddings, _website_vectordb
+
+    print("\n" + "=" * 60)
     print("🚀 STARTING RAG INITIALIZATION")
-    print("="*60)
-    
+    print("=" * 60)
+
     if not force_reload and _gemini_model and _vectordb and _embedding_model:
         print("✅ Already initialized, skipping...")
         return
 
     # 1️⃣ Embedding model
-    print("\n🔹 Step 1: Loading embedding model...")
+    print("\n🔹 Step 1: Loading embedding model to convert text to vectors(embeddings)...")
     try:
         _embedding_model = get_embeddings_model(EMBEDDING_MODEL)
         print(f"   ✅ Embedding model loaded: {EMBEDDING_MODEL}")
     except Exception as e:
-        print(f"   ❌ Failed: {e}")
+        print(f"   ❌ Failed to load embedding model: {e}")
+        _embedding_model = None
 
     # 2️⃣ Vector DB from PDFs
     print("\n🔹 Step 2: Building/Loading vector DB...")
@@ -57,63 +61,26 @@ def initialize_rag(force_reload=False):
 
     # 3️⃣ Initialize Gemini API
     print("\n🔹 Step 3: Initializing Gemini API...")
-    
     if genai is None:
         print("   ❌ google.generativeai not installed!")
         _gemini_model = None
     else:
         try:
-            # Check for API key
             api_key = os.getenv("GEMINI_API_KEY")
             print(f"   📌 Checking environment variable GEMINI_API_KEY...")
-            
             if not api_key:
-                print(f"   ❌ GEMINI_API_KEY not found!")
-                print(f"   📂 Current working directory: {os.getcwd()}")
-                print(f"   🔍 Checking for .env file...")
-                
-                # Check if .env exists
-                env_path = os.path.join(os.getcwd(), '.env')
-                if os.path.exists(env_path):
-                    print(f"   ✅ .env file found at: {env_path}")
-                    with open(env_path, 'r') as f:
-                        content = f.read()
-                        if 'GEMINI_API_KEY' in content:
-                            print(f"   ✅ GEMINI_API_KEY found in .env")
-                            print(f"   ⚠️  But not loaded into environment!")
-                            print(f"   💡 Make sure you have 'from dotenv import load_dotenv' and 'load_dotenv()' in settings.py")
-                        else:
-                            print(f"   ❌ GEMINI_API_KEY not in .env file")
-                else:
-                    print(f"   ❌ .env file not found at: {env_path}")
-                    print(f"   💡 Create .env file in backend folder with:")
-                    print(f"      GEMINI_API_KEY=your_api_key_here")
-                
+                print("   ❌ GEMINI_API_KEY not found! Gemini disabled.")
                 _gemini_model = None
             else:
-                # API key found, try to initialize
-                print(f"   ✅ API key found (first 20 chars): {api_key[:20]}...")
-                print(f"   🔧 Configuring Gemini...")
-                
                 genai.configure(api_key=api_key)
-                
-                # Use Gemini 2.5 Flash (fast, high quality, cost-effective)
                 model_name = 'models/gemini-2.5-flash'
                 print(f"   🔧 Using model: {model_name}")
                 _gemini_model = genai.GenerativeModel(model_name)
-                
-                # Test it
-                print(f"   🧪 Testing model...")
-                test_response = _gemini_model.generate_content("Say hello")
-                print(f"   ✅ Model test successful!")
-                print(f"   ✅ Gemini API initialized with: {model_name}")
-                print(f"   ✅ Gemini test successful! Response: {test_response.text[:50]}")
-                print(f"   ✅ Gemini API initialized successfully")
-                
+                # basic test
+                resp = _gemini_model.generate_content("Say hello")
+                print(f"   ✅ Gemini test successful! Preview: {getattr(resp, 'text', str(resp))[:80]}")
         except Exception as e:
             print(f"   ❌ Gemini initialization failed: {e}")
-            import traceback
-            traceback.print_exc()
             _gemini_model = None
 
     # 4️⃣ Load QA.json
@@ -127,6 +94,7 @@ def initialize_rag(force_reload=False):
         if os.path.exists(json_path):
             with open(json_path, "r", encoding="utf-8") as f:
                 qa_pairs = json.load(f)
+
             _questions = [p.get("question", "").strip() for p in qa_pairs]
             _answers = [p.get("answer", "").strip() for p in qa_pairs]
             print(f"   ✅ Loaded {len(_questions)} FAQ pairs from: {json_path}")
@@ -151,16 +119,20 @@ def initialize_rag(force_reload=False):
         _answers = []
         _question_embeddings = None
 
-    print("\n" + "="*60)
+    # Reset website vectordb cache when re-initializing
+    _website_vectordb = None
+
+    print("\n" + "=" * 60)
     print("🎯 RAG INITIALIZATION SUMMARY")
-    print("="*60)
+    print("=" * 60)
     print(f"   Embedding Model: {'✅' if _embedding_model else '❌'}")
     print(f"   Vector Database: {'✅' if _vectordb else '❌'}")
     print(f"   Gemini API:      {'✅' if _gemini_model else '❌'}")
     print(f"   FAQ Loaded:      {'✅' if _questions else '❌'} ({len(_questions)} pairs)")
-    print("="*60 + "\n")
+    print("=" * 60 + "\n")
 
-def _search_predefined(question, threshold=0.75):
+
+def _search_predefined(question, threshold=0.7):
     """Search predefined FAQ answers."""
     global _question_embeddings, _questions, _answers, _embedding_model
     if _question_embeddings is None or _embedding_model is None or not _questions:
@@ -183,189 +155,204 @@ def _search_predefined(question, threshold=0.75):
     return None
 
 def _generate_answer_with_gemini(query, context, max_retries=2):
-    """Use Gemini API to generate answer."""
+    """Use Gemini API to generate answer safely and complete answers fully."""
     global _gemini_model
-    
-    print(f"[Gemini] 🤖 Generating answer...")
-    
+
+    print("[Gemini] 🤖 Generating answer...")
+
     if _gemini_model is None:
         print("[Gemini] ❌ Model not initialized!")
         return None
-    
+
     try:
-        max_context_length = 3000
-        if len(context) > max_context_length:
-            context = context[:max_context_length] + "..."
-            print(f"[Gemini] ✂️ Context truncated to {max_context_length} chars")
-        
-        prompt = f"""You are a helpful FAST-NUCES (National University of Computer and Emerging Sciences) admission assistant. 
+        # Split context into logical sections to avoid cutting sentences
+        sections = context.split("\n\n")
+        max_sections = 5  # adjust based on token limits
+        context_to_send = "\n\n".join(sections[:max_sections])
+        print(f"[Gemini] 📋 Context length: {len(context_to_send)} chars, using {len(sections[:max_sections])} sections")
 
-Based on the following information from university documents, answer the student's question clearly, concisely, and helpfully.
+        # Build strict prompt with explicit instruction to complete answers
+        prompt = f"""
+You are a FAST-NUCES admissions assistant. Answer using ONLY the CONTEXT provided below.
+Answer COMPLETELY and finish all points. Do NOT stop mid-sentence.
+If the answer cannot be found exactly in the CONTEXT, reply exactly:
+"Information not found on the official FAST website."
 
-IMPORTANT INSTRUCTIONS:
-- Give a direct, complete answer in 2-4 sentences
-- Use bullet points for lists (schedules, requirements, facilities)
-- Be specific with dates, numbers, and requirements
-- If the context doesn't contain the answer, say so politely
-- Keep the tone friendly and professional
-- Format your response to be easy to read
+Return the answer in Markdown. Use headings, bullet lists, and keep percentages and numbers intact.
+Maintain clarity and readability.
 
-CONTEXT FROM UNIVERSITY DOCUMENTS:
-{context}
+CONTEXT:
+{context_to_send}
 
-STUDENT'S QUESTION: {query}
+STUDENT QUESTION:
+{query}
 
-YOUR ANSWER:"""
+ANSWER:
+"""
 
-        print(f"[Gemini] 📤 Sending prompt to Gemini API...")
-        
-        for attempt in range(max_retries):
+        print("[Gemini] 📤 Sending prompt to Gemini...")
+
+        for attempt in range(1, max_retries + 1):
             try:
                 response = _gemini_model.generate_content(
                     prompt,
                     generation_config=genai.types.GenerationConfig(
-                        temperature=0.7,
-                        top_p=0.9,
+                        temperature=0.0,   # factual and precise
+                        top_p=0.95,
                         top_k=40,
-                        max_output_tokens=300,
+                        max_output_tokens=1200,  # higher to allow full completion
                     )
                 )
-                
-                answer = response.text.strip()
-                
-                print(f"[Gemini] 📥 Received response ({len(answer)} chars)")
-                
-                if answer and len(answer) > 20:
-                    print(f"[Gemini] ✅ Valid answer generated")
-                    print(f"[Gemini] Preview: {answer[:100]}...")
-                    return answer
-                else:
-                    print(f"[Gemini] ⚠️ Response too short or invalid")
-                
-            except Exception as e:
-                print(f"[Gemini] ❌ Attempt {attempt + 1}/{max_retries} failed: {e}")
-                if attempt < max_retries - 1:
+
+                answer = None
+                # extract text from response
+                try:
+                    if getattr(response, "candidates", None):
+                        parts = response.candidates[0].content.parts
+                        if parts:
+                            answer = parts[0].text.strip()
+                except Exception as ex:
+                    print(f"[Gemini] ⚠️ Text extraction failed: {ex}")
+
+                if not answer:
+                    print(f"[Gemini] ⚠️ Attempt {attempt}/{max_retries}: No content returned")
                     continue
-                else:
-                    raise
-        
+
+                print(f"[Gemini] ✅ Received answer ({len(answer)} chars)")
+                print("Preview:", answer[:200], "...")
+                return answer
+
+            except Exception as e:
+                print(f"[Gemini] ❌ Error on attempt {attempt}/{max_retries}: {e}")
+
+                if attempt == max_retries:
+                    print("[Gemini] ❌ All attempts failed.")
+                    return None
+
         return None
-        
+
     except Exception as e:
-        print(f"[Gemini] ❌ Fatal error: {e}")
-        import traceback
-        traceback.print_exc()
+        print("[Gemini] ❌ Fatal error:", e)
         return None
+
 
 def _search_pdf_rag(query, k=4):
     """Search PDF documents and generate answer."""
     global _vectordb, _gemini_model
-    
+
     print(f"\n[PDF RAG] 📄 Searching PDFs...")
-    
+
     if _vectordb is None:
         print("[PDF RAG] ❌ Vector DB not initialized")
         return None
-    
+
     if _gemini_model is None:
         print("[PDF RAG] ❌ Gemini not initialized")
         return None
-    
+
     try:
         docs = _vectordb.similarity_search(query, k=k)
         if not docs:
             print("[PDF RAG] ❌ No relevant documents found")
             return None
-        
+
         print(f"[PDF RAG] ✅ Found {len(docs)} relevant documents")
-        
+
         contexts = [doc.page_content for doc in docs]
         combined_context = "\n\n---\n\n".join(contexts[:3])
-        
+
         print(f"[PDF RAG] 📋 Context length: {len(combined_context)} chars")
-        
+
         answer = _generate_answer_with_gemini(query, combined_context)
-        
+
         return answer
-        
+
     except Exception as e:
         print(f"[PDF RAG] ❌ Error: {e}")
-        import traceback
-        traceback.print_exc()
         return None
 
-def _split_text_into_chunks(text, chunk_size=1000, chunk_overlap=200):
-    if not text:
-        return []
-    chunks = []
-    start = 0
-    while start < len(text):
-        end = start + chunk_size
-        chunks.append(text[start:end])
-        start += chunk_size - chunk_overlap
-    return chunks
 
-def _search_website(query, k=4):
-    """Search website content."""
-    global _embedding_model, _gemini_model
-    
-    print(f"\n[Website] 🌐 Searching website...")
-    
+def _search_website_rag(query, vectordb, k=4):
+    """
+    vectordb is expected to be a dict with:
+      - embeddings: np.array (n_chunks, dim)
+      - texts: list of strings
+      - urls: list of strings
+    """
+    global _embedding_model
+
+    if vectordb is None:
+        print("[Website RAG] ❌ Website vector DB not provided")
+        return None
+
     if _embedding_model is None:
-        print("[Website] ❌ Embedding model not initialized")
+        print("[Website RAG] ❌ Embedding model not initialized")
         return None
-    
-    if _gemini_model is None:
-        print("[Website] ❌ Gemini not initialized")
-        return None
-    
+
     try:
-        web_text = fetch_fast_content(max_chars=20000)
-        if not web_text:
-            print("[Website] ❌ No content retrieved")
-            return None
-
-        print(f"[Website] ✅ Retrieved {len(web_text)} chars")
-
-        chunks = _split_text_into_chunks(web_text, chunk_size=1000, chunk_overlap=200)
-        print(f"[Website] ✂️ Split into {len(chunks)} chunks")
-
-        chunk_vecs = _embedding_model.embed_documents(chunks)
-        arr = np.array(chunk_vecs, dtype=float)
-        norms = np.linalg.norm(arr, axis=1, keepdims=True) + 1e-12
-        arr_norm = arr / norms
-
+        # embed query
         q_emb = np.array(_embedding_model.embed_query(query), dtype=float)
         q_emb = q_emb / (np.linalg.norm(q_emb) + 1e-12)
 
-        scores = np.dot(arr_norm, q_emb)
+        # compute scores
+        emb_matrix = vectordb["embeddings"]
+        scores = emb_matrix.dot(q_emb)  # shape (n_chunks,)
+        # get top-k indices (descending)
         top_idx = np.argsort(scores)[-k:][::-1]
-        top_chunks = [chunks[i] for i in top_idx if scores[i] > 0.1]
 
-        if not top_chunks:
-            print("[Website] ❌ No relevant chunks found")
+        # Debug log top scores
+        print("[Website RAG] Top chunk scores:")
+        selected = []
+        for idx in top_idx:
+            print(f"  idx={idx} score={scores[idx]:.4f} url={vectordb['urls'][idx]}")
+            selected.append((idx, float(scores[idx])))
+
+        # Build context blocks including source URLs and text; keep only positive-scoring chunks (or top k regardless)
+        context_blocks = []
+        for idx, score in selected:
+            # optional threshold: include even low-scoring top chunks, but log if score small
+            text = vectordb["texts"][idx]
+            url = vectordb["urls"][idx]
+            header = f"Source: {url}\nScore: {score:.4f}\n"
+            context_blocks.append(header + text)
+
+        if not context_blocks:
+            print("[Website RAG] ❌ No candidate chunks selected")
             return None
 
-        print(f"[Website] ✅ Found {len(top_chunks)} relevant chunks")
+        combined_context = "\n\n---\n\n".join(context_blocks[:5])
+        print(f"[Website RAG] 📋 Combined context length: {len(combined_context)} chars")
 
-        combined_context = "\n\n---\n\n".join(top_chunks[:3])
-        
+        # send to Gemini with strict instruction
         answer = _generate_answer_with_gemini(query, combined_context)
-        
         return answer
-        
+
     except Exception as e:
-        print(f"[Website] ❌ Error: {e}")
+        print(f"[Website RAG] ❌ Error: {e}")
         return None
+
 
 def ask_question(query, faq_threshold=0.75, pdf_k=4, web_k=4):
     """Main question answering function."""
+    global _website_vectordb, _embedding_model
+
     initialize_rag()
-    
-    print(f"\n{'='*60}")
+
+    # create/load website vector DB once and cache it
+    if _website_vectordb is None:
+        print("\n🔹 Loading/creating website vector DB...")
+        try:
+            _website_vectordb = create_website_vector_db(_embedding_model)
+        except Exception as e:
+            print(f"❌ Failed to create website vector DB: {e}")
+            _website_vectordb = None
+    else:
+        print("🔹 Using cached website vector DB")
+
+    print(f"\n{'=' * 60}")
     print(f"❓ QUESTION: {query}")
-    print(f"{'='*60}")
-    
+    print(f"{'=' * 60}")
+
     query = query.strip()
     if not query:
         return "Please ask a question."
@@ -377,7 +364,8 @@ def ask_question(query, faq_threshold=0.75, pdf_k=4, web_k=4):
         print(f"✅ Answer source: FAQ")
         return faq_answer
 
-    # 2️⃣ PDF RAG
+
+   # 2️⃣ PDF RAG 
     print(f"\n🔍 Tier 2: Searching PDFs with Gemini...")
     pdf_answer = _search_pdf_rag(query, k=pdf_k)
     if pdf_answer:
@@ -386,7 +374,7 @@ def ask_question(query, faq_threshold=0.75, pdf_k=4, web_k=4):
 
     # 3️⃣ Website
     print(f"\n🔍 Tier 3: Searching Website with Gemini...")
-    web_answer = _search_website(query, k=web_k)
+    web_answer = _search_website_rag(query, _website_vectordb, k=web_k)
     if web_answer:
         print(f"✅ Answer source: Website + Gemini")
         return web_answer

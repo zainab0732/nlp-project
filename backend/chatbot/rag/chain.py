@@ -175,9 +175,6 @@ def _generate_answer_with_gemini(query, context, max_retries=2):
         prompt = f"""
 You are a FAST-NUCES admissions assistant. Answer using ONLY the CONTEXT provided below.
 Answer COMPLETELY and finish all points. Do NOT stop mid-sentence.
-If the answer cannot be found exactly in the CONTEXT, reply exactly:
-"Information not found on the official FAST website."
-
 Return the answer in Markdown. Use headings, bullet lists, and keep percentages and numbers intact.
 Maintain clarity and readability.
 
@@ -235,42 +232,57 @@ ANSWER:
         print("[Gemini] ❌ Fatal error:", e)
         return None
 
+# def _search_pdf_rag(query, k=4):
+#     """Search PDF documents and generate answer."""
+#     global _vectordb, _gemini_model
 
-def _search_pdf_rag(query, k=4):
-    """Search PDF documents and generate answer."""
-    global _vectordb, _gemini_model
+#     print(f"\n[PDF RAG] 📄 Searching PDFs...")
 
-    print(f"\n[PDF RAG] 📄 Searching PDFs...")
+#     if _vectordb is None:
+#         print("[PDF RAG] ❌ Vector DB not initialized")
+#         return None
 
-    if _vectordb is None:
-        print("[PDF RAG] ❌ Vector DB not initialized")
-        return None
+#     if _gemini_model is None:
+#         print("[PDF RAG] ❌ Gemini not initialized")
+#         return None
 
-    if _gemini_model is None:
-        print("[PDF RAG] ❌ Gemini not initialized")
-        return None
+#     try:
+#         # Run Chroma similarity search
+#         docs = _vectordb.similarity_search(query, k=k)
+#         if not docs:
+#             print("[PDF RAG] ❌ No relevant documents found")
+#             return None
 
-    try:
-        docs = _vectordb.similarity_search(query, k=k)
-        if not docs:
-            print("[PDF RAG] ❌ No relevant documents found")
-            return None
+#         print(f"[PDF RAG] ✅ Found {len(docs)} relevant documents")
 
-        print(f"[PDF RAG] ✅ Found {len(docs)} relevant documents")
+#         # -----------------------------------------
+#         # ⭐ Similarity score threshold check
+#         # -----------------------------------------
+#         scores = [doc.metadata.get("score") for doc in docs]
+#         print("[PDF RAG] 🔍 Scores from Chroma:", scores)
 
-        contexts = [doc.page_content for doc in docs]
-        combined_context = "\n\n---\n\n".join(contexts[:3])
+#         # If scores exist and are valid, check threshold
+#         if scores and all(s is not None for s in scores):
+#             best = scores[0]  # top match is first
 
-        print(f"[PDF RAG] 📋 Context length: {len(combined_context)} chars")
+#             if best < 0.40:  # adjust if needed
+#                 print(f"[PDF RAG] ⚠️ Score {best:.4f} too low → ignoring PDF match")
+#                 return None
+#         # -----------------------------------------
 
-        answer = _generate_answer_with_gemini(query, combined_context)
+#         # Prepare context for Gemini
+#         contexts = [doc.page_content for doc in docs]
+#         combined_context = "\n\n---\n\n".join(contexts[:3])
 
-        return answer
+#         print(f"[PDF RAG] 📋 Context length: {len(combined_context)} chars")
 
-    except Exception as e:
-        print(f"[PDF RAG] ❌ Error: {e}")
-        return None
+#         # Ask Gemini
+#         answer = _generate_answer_with_gemini(query, combined_context)
+#         return answer
 
+#     except Exception as e:
+#         print(f"[PDF RAG] ❌ Error: {e}")
+#         return None
 
 def _search_website_rag(query, vectordb, k=4):
     """
@@ -330,15 +342,69 @@ def _search_website_rag(query, vectordb, k=4):
     except Exception as e:
         print(f"[Website RAG] ❌ Error: {e}")
         return None
+def _is_answer_relevant(answer, query, threshold=0.6):
+    global _embedding_model
+    if not answer or _embedding_model is None:
+        return False
+    q_emb = np.array(_embedding_model.embed_query(query), dtype=float)
+    a_emb = np.array(_embedding_model.embed_query(answer), dtype=float)
+    q_emb /= (np.linalg.norm(q_emb) + 1e-12)
+    a_emb /= (np.linalg.norm(a_emb) + 1e-12)
+    score = float(np.dot(q_emb, a_emb))
+    return score >= threshold
+
+
+def _search_pdf_rag(query, k=4):
+    """Search PDF documents and generate answer if relevant."""
+    global _vectordb, _gemini_model
+
+    print(f"\n[PDF RAG] 📄 Searching PDFs...")
+
+    if _vectordb is None:
+        print("[PDF RAG] ❌ Vector DB not initialized")
+        return None
+
+    if _gemini_model is None:
+        print("[PDF RAG] ❌ Gemini not initialized")
+        return None
+
+    try:
+        # Run Chroma similarity search
+        docs = _vectordb.similarity_search(query, k=k)
+        if not docs:
+            print("[PDF RAG] ❌ No relevant documents found")
+            return None
+
+        print(f"[PDF RAG] ✅ Found {len(docs)} relevant documents")
+
+        # Prepare context for Gemini
+        contexts = [doc.page_content for doc in docs]
+        combined_context = "\n\n---\n\n".join(contexts[:3])
+        print(f"[PDF RAG] 📋 Context length: {len(combined_context)} chars")
+
+        # Ask Gemini
+        answer = _generate_answer_with_gemini(query, combined_context)
+
+        # Check relevance
+        if not _is_answer_relevant(answer, query):
+            print("[PDF RAG] ⚠️ Answer not relevant → skipping PDF tier")
+            return None
+
+        return answer
+
+    except Exception as e:
+        print(f"[PDF RAG] ❌ Error: {e}")
+        return None
 
 
 def ask_question(query, faq_threshold=0.75, pdf_k=4, web_k=4):
-    """Main question answering function."""
+    """Main question answering function with tiered approach."""
+    global _website_vectordb, _embedding_model
+def ask_question(query, faq_threshold=0.75, pdf_k=4, web_k=4):
+    """Main question answering function with tiered approach."""
     global _website_vectordb, _embedding_model
 
-    initialize_rag()
-
-    # create/load website vector DB once and cache it
+    # Load website vector DB once and cache it
     if _website_vectordb is None:
         print("\n🔹 Loading/creating website vector DB...")
         try:
@@ -357,22 +423,21 @@ def ask_question(query, faq_threshold=0.75, pdf_k=4, web_k=4):
     if not query:
         return "Please ask a question."
 
-    # 1️⃣ FAQ
+    # 1️⃣ Tier 1: FAQ
     print(f"\n🔍 Tier 1: Searching FAQ...")
     faq_answer = _search_predefined(query, threshold=faq_threshold)
     if faq_answer:
         print(f"✅ Answer source: FAQ")
         return faq_answer
 
-
-   # 2️⃣ PDF RAG 
+    # 2️⃣ Tier 2: PDF
     print(f"\n🔍 Tier 2: Searching PDFs with Gemini...")
     pdf_answer = _search_pdf_rag(query, k=pdf_k)
     if pdf_answer:
         print(f"✅ Answer source: PDF + Gemini")
         return pdf_answer
 
-    # 3️⃣ Website
+    # 3️⃣ Tier 3: Website
     print(f"\n🔍 Tier 3: Searching Website with Gemini...")
     web_answer = _search_website_rag(query, _website_vectordb, k=web_k)
     if web_answer:

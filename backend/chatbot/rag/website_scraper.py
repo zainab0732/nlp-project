@@ -9,6 +9,9 @@ FAST_SITES = [
     "https://www.nu.edu.pk/Admissions/EligibilityCriteria",
     "https://www.nu.edu.pk/Campus/Lahore",
     "https://www.nu.edu.pk/Campus/Islamabad",
+    "https://www.nu.edu.pk/Admissions/TestPattern",
+    "https://www.nu.edu.pk/Admissions/FAQ"
+    
 ]
 
 SAVE_PATH = os.path.join(os.path.dirname(__file__), "..", "docs", "website_text.json")
@@ -40,83 +43,117 @@ def convert_table_to_markdown(table):
 def html_to_markdown(html):
     soup = BeautifulSoup(html, "html.parser")
 
-    # Remove useless tags
+    # Remove noise
     for tag in soup(["script", "style", "noscript", "header", "footer", "nav"]):
         tag.decompose()
 
-    # Convert headings <h1>-<h4> to markdown
+    # Headings
     for h in soup.find_all(["h1", "h2", "h3", "h4"]):
-        level = int(h.name[1])
-        h.insert_before("\n" + "#" * level + " " + h.get_text(strip=True) + "\n")
-        h.decompose()
+        try:
+            if h.name and len(h.name) > 1 and h.parent:
+                level = int(h.name[1])
+                h.insert_before("\n" + "#" * level + " " + h.get_text(strip=True) + "\n")
+                h.decompose()
+        except Exception:
+            continue
 
-    # Convert <li> → Markdown lists
+    # Lists
     for li in soup.find_all("li"):
-        li.insert_before("\n- " + li.get_text(strip=True))
-        li.decompose()
+        try:
+            if li.parent:
+                li.insert_before("\n- " + li.get_text(strip=True))
+                li.decompose()
+        except Exception:
+            continue
 
-    # Convert tables
+    # Tables
     for table in soup.find_all("table"):
-        md = convert_table_to_markdown(table)
-        table.insert_before("\n" + md + "\n")
-        table.decompose()
+        try:
+            if table.parent:
+                md = convert_table_to_markdown(table)
+                table.insert_before("\n" + md + "\n")
+                table.decompose()
+        except Exception:
+            continue
 
-    # For bold tags
+    # Bold text
     for b in soup.find_all(["b", "strong"]):
-        text = b.get_text(strip=True)
-        b.insert_before(f"**{text}**")
-        b.decompose()
+        try:
+            if b.parent:
+                text = b.get_text(strip=True)
+                b.insert_before(f"**{text}**")
+                b.decompose()
+        except Exception:
+            continue
 
-    # Convert links
+    # Links
     for a in soup.find_all("a", href=True):
-        text = a.get_text(strip=True)
-        href = a["href"]
-        a.insert_before(f"[{text}]({href})")
-        a.decompose()
+        try:
+            if a.parent:
+                text = a.get_text(strip=True)
+                href = a.get("href", "")
+                a.insert_before(f"[{text}]({href})")
+                a.decompose()
+        except Exception:
+            continue
 
-    markdown_text = soup.get_text("\n", strip=True)
-    return markdown_text
+    return soup.get_text("\n", strip=True)
 
 
-def crawl_fast_pages(max_chars_per_page=50000):
+def crawl_fast_pages(max_chars_per_page=50000, retries=3, timeout=20):
+    """
+    Crawl FAST website pages and save them as JSON.
+    - max_chars_per_page: max number of characters per page
+    - retries: number of attempts for failed requests
+    - timeout: seconds to wait for response
+    """
     pages = []
 
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                      "AppleWebKit/537.36 (KHTML, like Gecko) "
-                      "Chrome/129.0.0.0 Safari/537.36"
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/129.0.0.0 Safari/537.36"
+        )
     }
 
     session = requests.Session()
     session.headers.update(headers)
 
     for url in FAST_SITES:
-        try:
-            r = session.get(url, timeout=10)
-            if r.status_code != 200:
-                print(f"⚠️ Skipped {url}: status {r.status_code}")
-                continue
+        for attempt in range(1, retries + 1):
+            try:
+                r = session.get(url, timeout=timeout)
+                r.raise_for_status()  # raise error for non-200 responses
+                soup = BeautifulSoup(r.content, "html.parser")
 
-            soup = BeautifulSoup(r.content, "html.parser")
+                # Remove noise
+                for tag in soup(["script", "style", "noscript", "header", "footer", "nav"]):
+                    tag.decompose()
 
-            # Clean noise before conversion
-            for tag in soup(["script", "style", "noscript", "header", "footer", "nav"]):
-                tag.decompose()
+                html = str(soup)
+                markdown = html_to_markdown(html)[:max_chars_per_page]
 
-            html = str(soup)
+                if markdown.strip():
+                    pages.append({"url": url, "text": markdown})
+                    print(f"✔ Extracted + formatted: {url}")
+                else:
+                    print(f"⚠️ No content extracted from: {url}")
 
-            markdown = html_to_markdown(html)[:max_chars_per_page]
+                break  # exit retry loop if successful
 
-            if markdown:
-                pages.append({"url": url, "text": markdown})
-                print(f"✔ Extracted + formatted: {url}")
+            except Exception as e:
+                if attempt < retries:
+                    print(f"⚠️ Retry {attempt} for {url} due to error: {e}")
+                else:
+                    print(f"❌ Failed {url} after {retries} attempts: {e}")
 
-        except Exception as e:
-            print(f"❌ Failed {url}: {e}")
-            continue
+    # Save JSON
+    try:
+        with open(SAVE_PATH, "w", encoding="utf-8") as f:
+            json.dump(pages, f, ensure_ascii=False, indent=2)
+        print(f"✅ Saved {len(pages)} pages → {SAVE_PATH}")
+    except Exception as e:
+        print(f"❌ Failed to save JSON: {e}")
 
-    with open(SAVE_PATH, "w", encoding="utf-8") as f:
-        json.dump(pages, f, ensure_ascii=False, indent=2)
-
-    print(f"✅ Saved {len(pages)} pages → {SAVE_PATH}")
     return pages

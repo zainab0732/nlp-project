@@ -12,6 +12,46 @@
         "answer": "The selection criteria weightage is 50% for Admission Test Marks, 40% for HSSC/Equivalent Marks, and 10% for SSC/Equivalent Marks."
     },
     {
+        "question": "What is the test pattern for BBA?",
+        "answer": "- English: 10%  \n- Essay Writing: 15%  \n- Analytical Skills & IQ: 25%  \n- Basic Math: 50% "
+    },
+    {
+        "question": "What is the test pattern for BSAF?",
+        "answer": "- English: 10%  \n- Essay Writing: 15%  \n- Analytical Skills & IQ: 25%  \n- Basic Math: 50% "
+    },
+    {
+        "question": "What is the test pattern for BSBA?",
+        "answer": "- English: 10%  \n- Essay Writing: 15%  \n- Analytical Skills & IQ: 25%  \n- Basic Math: 50% "
+    },
+    {
+        "question": "What is the test pattern for BS FinTech?",
+        "answer": "- English: 10%  \n- Essay Writing: 15%  \n- Analytical Skills & IQ: 25%  \n- Basic Math: 50% "
+    },
+    {
+        "question": "What is the test pattern for BSCS?",
+        "answer": "- English: 10%  \n- Analytical Skills & IQ: 20%  \n- Basic Math: 20%  \n- Advanced Math: 50%"
+    },
+    {
+        "question": "What is the test pattern for BS Engineering?",
+        "answer": "- English: 10%  \n- Analytical Skills & IQ: 20%  \n- Basic Math: 20%  \n- Advanced Math: 50%"
+    },
+    {
+        "question": "What is the test pattern for MBA?",
+        "answer": "- English: 10%  \n- Essay Writing: 30%  \n- Analytical Skills & IQ: 20% \n- Quantitative Methods: 20%  \n- Business Related Knowledge: 20%"
+    },
+    {
+        "question": "What is the test pattern for MS Applied Linguistics?",
+        "answer": "- English: 15%  \n- Essay Writing: 25%  \n- Analytical Skills & IQ: 15%  \n- Specialization Area: 45% "
+    },
+    {
+        "question": "What is the test pattern for MS Computing?",
+        "answer": "- English: 5%  \n- Essay Writing: 10%  \n- Analytical Skills & IQ: 30% \n- Specialization Area: 30%  \n- Quantitative Methods: 30% "
+    },
+    {
+        "question": "What is the test pattern for Other MS Programs?",
+        "answer": "- English: 5%  \n- Essay Writing: 10%  \n- Analytical Skills & IQ: 20%  \n- Advanced Math: 10%  \n- Specialization Area: 40%  \n- Quantitative Methods: 15% "
+    },
+    {
         "question": "What are the core subjects in BBA?",
         "answer": "Core subjects include Fundamentals of Accounting, Marketing Management, Business Finance, Organizational Behaviour, and Business Strategy."
     },
